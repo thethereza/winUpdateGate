@@ -150,6 +150,9 @@
             Text="Protection status not checked"
             FontSize="17"
             FontWeight="SemiBold" />
+          <ProgressBar x:Name="BusyIndicator" Height="4" Margin="0,12,0,2"
+            IsIndeterminate="False" Visibility="Collapsed"
+            AutomationProperties.Name="Operation in progress" />
           <TextBlock
             x:Name="Status"
             Text="Choose Check for updates to scan this computer."

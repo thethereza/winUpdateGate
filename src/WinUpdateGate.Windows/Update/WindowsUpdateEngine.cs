@@ -84,11 +84,12 @@ public static class WindowsUpdateEngine
     {
         object? sessionObject = null, searchObject = null, resultObject = null;
         bool restoreBlock = false;
+        bool localHiddenSearch = hidden && action is null;
         try
         {
             using var os = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
             var edition = os?.GetValue("EditionID")?.ToString() ?? "";
-            if (Elevated && (edition.StartsWith("Professional") || edition.StartsWith("Enterprise") || edition.StartsWith("Education")))
+            if (!localHiddenSearch && Elevated && (edition.StartsWith("Professional") || edition.StartsWith("Enterprise") || edition.StartsWith("Education")))
             {
                 Directory.CreateDirectory(Data);
                 File.WriteAllText(Path.Combine(Data, "recovery.json"), "Scan in progress");
@@ -100,13 +101,14 @@ public static class WindowsUpdateEngine
                     ux.DeleteValue(n, false);
             }
 
-            progress?.Invoke("Scanning Microsoft Update…");
+            progress?.Invoke(localHiddenSearch ? "Reading hidden updates from this computer…" : "Scanning Microsoft Update…");
             sessionObject = NewCom("Microsoft.Update.Session");
             dynamic session = sessionObject;
             session.ClientApplicationID = "WinUpdateGateDesktop";
             searchObject = session.CreateUpdateSearcher();
             dynamic search = searchObject;
-            search.Online = true;
+            search.Online = !localHiddenSearch;
+            search.IncludePotentiallySupersededUpdates = hidden || action?.Operation == "restore";
             resultObject = search.Search(action is null ? $"IsInstalled=0 and IsHidden={(hidden ? 1 : 0)}" : "(IsInstalled=0 and IsHidden=0) or (IsInstalled=0 and IsHidden=1)");
             dynamic result = resultObject;
             if ((int)result.ResultCode != 2)

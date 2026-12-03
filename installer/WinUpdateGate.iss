@@ -1,4 +1,4 @@
-#define AppVersion "1.1.2"
+#define AppVersion "1.1.3"
 [Setup]
 AppId={{5BC32BC9-61C2-42B7-AE5B-3586931B153C}
 AppName=Win Update Gate

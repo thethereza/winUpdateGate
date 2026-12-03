@@ -46,6 +46,8 @@ Win Update Gate is built for people who want to stay up to date without that dis
 
 Light, dark, and system themes, a configurable daily prompt, diagnostic export, and links to Microsoft Update Catalog are built in. **Open Windows Update** opens Windows Settings; it does not request a restart or start an installation.
 
+**Hidden updates are read locally** from Windows Update's existing data, without an online scan or a separate saved list. An animated loading indicator shows when an operation is in progress.
+
 ## Screenshots
 
 Screenshots use preview data rather than a live scan or a capture of someone's desktop.

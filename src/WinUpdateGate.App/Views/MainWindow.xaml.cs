@@ -106,6 +106,11 @@ public partial class MainWindow : Window
         if (App.Preview)
             return new(true, "Preview · no changes made", Samples().Where(x => page == 1 ? x.Hidden : !x.Hidden).ToList());
         busy = true;
+        BusyIndicator.IsIndeterminate = true;
+        BusyIndicator.Visibility = Visibility.Visible;
+        Navigation.IsEnabled = false;
+        HistorySource.IsEnabled = false;
+        Footer.Text = "Operation in progress…";
         UpdateSelectAll();
         ScanButton.IsEnabled = false;
         InstallButton.IsEnabled = false;
@@ -121,9 +126,14 @@ public partial class MainWindow : Window
         finally
         {
             busy = false;
+            BusyIndicator.IsIndeterminate = false;
+            BusyIndicator.Visibility = Visibility.Collapsed;
+            Navigation.IsEnabled = true;
+            HistorySource.IsEnabled = true;
             ScanButton.IsEnabled = true;
             InstallButton.IsEnabled = page < 2;
             HideButton.IsEnabled = page < 2;
+            Refresh();
             UpdateSelectAll();
         }
     }
@@ -170,6 +180,7 @@ public partial class MainWindow : Window
         CategoryFilter.Visibility = page < 2 ? Visibility.Visible : Visibility.Collapsed;
         HistorySource.Visibility = page == 2 ? Visibility.Visible : Visibility.Collapsed;
         HideButton.Content = page == 1 ? "Restore selected" : "Hide selected";
+        ScanButton.Content = page == 1 ? "Refresh hidden updates" : page == 2 ? "Refresh history" : page == 3 ? "Refresh status" : "Check for updates";
         InstallButton.IsEnabled = page < 2;
         HideButton.IsEnabled = page < 2;
         UpdateSelectAll();

@@ -72,7 +72,9 @@ The first desktop launch displays an AI-authorship and risk notice. Confirming t
 
 ### Install background access
 
-Build the installer using the [developer guide](docs/development.md#build-the-installer), or download the **WinUpdateGate-windows-x64** artifact from a successful [Windows build](https://github.com/thethereza/winUpdateGate/actions/workflows/build.yml). GitHub may require sign-in to download workflow artifacts.
+**[Download the latest Windows x64 installer](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe)** from [GitHub Releases](https://github.com/thethereza/winUpdateGate/releases/latest). No GitHub sign-in is required. Each release includes a SHA-256 checksum. The installer is unsigned and Windows may show a publisher or SmartScreen warning.
+
+To build it yourself, follow the [developer guide](docs/development.md#build-the-installer). Development builds are also available as the **WinUpdateGate-windows-x64** artifact from a successful [Windows build](https://github.com/thethereza/winUpdateGate/actions/workflows/build.yml).
 
 1. Run `WinUpdateGate-Setup.exe` from the Windows administrator account that will use the app.
 2. If the original PowerShell Win Update Gate is installed, select **Migrate the existing PowerShell Win Update Gate tasks** and close its update dialog before continuing.

@@ -80,3 +80,17 @@ This mode invokes search, not download or installation. On supported policy edit
 ## CI
 
 The Windows workflow restores, builds, tests, and packages the installer. Third-party actions are pinned to commits. The compiler download is versioned and checksum-verified. Workflow artifacts contain the installer and SHA-256 file; they do not contain user state or live diagnostic reports.
+
+### Publish a release
+
+Set the same version in `Directory.Build.props` and `installer/WinUpdateGate.iss`, commit the changes, and push a matching version tag:
+
+```powershell
+git push origin main
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+Use a new version for each release. Tag builds validate both version files, then run the normal build, tests, and installer packaging. Only after that succeeds does a separate job receive release-write permission, download the tested artifact, verify its checksum, and publish a GitHub Release with the installer and checksum. Main-branch builds and pull requests cannot publish releases. The release is created as a draft with both assets before it becomes public. Release notes come from `.github/release-notes.md`; update them when behavior or validation changes.
+
+Existing releases are never overwritten. If publication fails after creating a draft, inspect that draft and its assets before publishing it manually or deleting it to retry. Normal workflow reruns of an already published tag fail publication rather than replacing downloads.

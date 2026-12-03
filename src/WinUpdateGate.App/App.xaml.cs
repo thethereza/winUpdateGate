@@ -43,6 +43,7 @@ public partial class App : Application
                 {
                     System.IO.Directory.CreateDirectory(WindowsUpdatePolicy.Data);
                     System.IO.File.WriteAllText(System.IO.Path.Combine(WindowsUpdatePolicy.Data, "setup-error.txt"), ex.Message);
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(WindowsUpdatePolicy.Data, "setup-error-details.txt"), ex.ToString());
                 }
                 catch
                 {

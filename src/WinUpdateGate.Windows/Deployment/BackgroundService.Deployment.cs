@@ -56,7 +56,7 @@ public static partial class BackgroundService
                 {
                     previousTasks[name] = (string)root.GetTask(name).Xml;
                 }
-                catch (System.Runtime.InteropServices.COMException ex)when ((uint)ex.HResult == 0x80070002)
+                catch (Exception ex) when ((uint)ex.HResult == 0x80070002)
                 {
                 }
             }
@@ -166,7 +166,7 @@ public static partial class BackgroundService
                 if ((bool)folder.GetTask(name).Enabled)
                     return true;
             }
-            catch (System.Runtime.InteropServices.COMException ex)when ((uint)ex.HResult == 0x80070002)
+            catch (Exception ex) when ((uint)ex.HResult == 0x80070002)
             {
             }
         }
@@ -259,7 +259,7 @@ public static partial class BackgroundService
                     var task = folder.GetTask(name);
                     exists = true;
                 }
-                catch (System.Runtime.InteropServices.COMException ex)when ((uint)ex.HResult == 0x80070002)
+                catch (Exception ex) when ((uint)ex.HResult == 0x80070002)
                 {
                     exists = false;
                 }

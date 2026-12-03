@@ -1,4 +1,4 @@
-#define AppVersion "1.1.0"
+#define AppVersion "1.1.1"
 [Setup]
 AppId={{5BC32BC9-61C2-42B7-AE5B-3586931B153C}
 AppName=Win Update Gate
@@ -40,10 +40,10 @@ Name: "{autoprograms}\Win Update Gate"; Filename: "{app}\WinUpdateGate.exe"
 Name: "{autodesktop}\Win Update Gate"; Filename: "{app}\WinUpdateGate.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\WinUpdateGate.exe"; Description: "Open Win Update Gate"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\WinUpdateGate.exe"; Description: "Open Win Update Gate"; Flags: nowait postinstall skipifsilent runasoriginaluser; Check: BackgroundConfigured
 
 [Messages]
-ConfirmUninstall=Remove %1? Background tasks will be removed and the original Windows Update settings restored. This may re-enable automatic updates. Logs and recovery snapshots will be retained.
+ConfirmUninstall=Remove %1?%n%nHidden updates will remain hidden. If you want Windows to offer them again, cancel and restore them from Hidden updates in the app before uninstalling.%n%nBackground tasks will be removed and the original Windows Update settings restored. This may re-enable automatic updates. Logs and recovery snapshots will be retained.
 
 [Code]
 var
@@ -65,6 +65,11 @@ function CloseHandle(Handle: THandle): Boolean;
 function HasLegacySnapshot: Boolean;
 begin
   Result := FileExists(ExpandConstant('{commonappdata}\WinUpdateGate\restore-point.json'));
+end;
+
+function BackgroundConfigured: Boolean;
+begin
+  Result := Configured;
 end;
 
 function FindTask(Folder: Variant; Name: String; var Task: Variant): Boolean;

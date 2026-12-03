@@ -95,6 +95,8 @@ The installer does not require Visual Studio or a separate .NET installation on 
 
 ### Uninstall
 
+**Hidden updates stay hidden after uninstalling.** If you want Windows to offer them again, restore them from **Hidden updates** in the app before uninstalling.
+
 Use **Windows Settings → Apps → Win Update Gate → Uninstall**, or run `unins000.exe` from the installation directory. Uninstall removes the background tasks and installed files, and restores the original captured Windows Update settings. **Restoring those settings may re-enable automatic updates.** Recovery snapshots, logs, and user preferences are retained.
 
 ## How it works

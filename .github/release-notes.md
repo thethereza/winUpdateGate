@@ -2,6 +2,8 @@ Download **WinUpdateGate-Setup.exe** below for Windows x64. The installer includ
 
 Win Update Gate lets you monitor and install selected Windows updates and choose when to restart. See the [README](https://github.com/thethereza/winUpdateGate#readme) for setup, legacy migration, and usage.
 
+This version fixes first-time background configuration failing with “The system cannot find the file specified” when legacy scheduled tasks are absent. Setup no longer opens the app after failed configuration. The uninstaller now reminds you to restore hidden updates first if you want Windows to offer them again; uninstall does not unhide updates.
+
 **This application was coded by AI and has not been reviewed by a human. Use it entirely at your own risk.** Automated builds and tests pass before publication; isolated installation, migration, uninstall, and reboot-recovery validation remain pending. The installer is unsigned, so Windows may display a publisher or SmartScreen warning.
 
 The accompanying `.sha256` file contains the installer checksum. To check a downloaded file in PowerShell:

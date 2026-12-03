@@ -22,7 +22,7 @@ public static partial class BackgroundService
         {
             if (request.Operation == "history")
                 return await Task.Run(() => WindowsUpdateEngine.Execute(request));
-            return new(false, "Set up background access first. The existing PowerShell tool is unchanged. Preview mode provides sample data only.");
+            return new(false, "Background access is not configured. Run the installer again to complete setup. Preview mode provides sample data only.");
         }
 
         try
@@ -131,7 +131,7 @@ public static partial class BackgroundService
             string boundary = service.GetFolder("\\").GetTask("WinUpdateGateDesktop-DailyPrompt").Definition.Triggers.Item(1).StartBoundary;
             return DateTime.Parse(boundary).ToString("HH:mm");
         }
-        catch (System.Runtime.InteropServices.COMException)
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException || (uint)ex.HResult == 0x80070002)
         {
             return "12:00";
         }

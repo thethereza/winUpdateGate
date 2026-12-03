@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Preview": {
+      "commandName": "Project",
+      "commandLineArgs": "--preview"
+    },
+    "Desktop": {
+      "commandName": "Project"
+    }
+  }
+}

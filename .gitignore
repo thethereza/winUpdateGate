@@ -1,0 +1,15 @@
+.vs/
+**/bin/
+**/obj/
+artifacts/
+*.user
+*.suo
+TestResults/
+**/TestResults/
+*.binlog
+
+# Local project identity and workstation configuration are not distributable source.
+.project.yaml
+.project.yaml.lock
+previous.vsconfig
+DEVELOPMENT.txt

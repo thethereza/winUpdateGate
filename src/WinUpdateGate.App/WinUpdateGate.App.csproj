@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>WinUpdateGate</AssemblyName>
+    <RootNamespace>WinUpdateGate</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/gate.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WinUpdateGate.Core/WinUpdateGate.Core.csproj" />
+    <ProjectReference Include="../WinUpdateGate.Windows/WinUpdateGate.Windows.csproj" />
+    <Resource Include="Assets/gate-logo.png" />
+    <Resource Include="Assets/gate.ico" />
+  </ItemGroup>
+</Project>

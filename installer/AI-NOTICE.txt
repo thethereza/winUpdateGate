@@ -1,0 +1,19 @@
+Win Update Gate
+
+This application was coded by AI and has not been reviewed by a human.
+It may contain errors and can change Windows Update settings or install system updates.
+
+Use it entirely at your own risk. You accept full responsibility for any damage,
+data loss, security issues, or other consequences. No guarantees are made about
+its safety, reliability, or suitability.
+
+Setup installs protected program files, creates an on-demand elevated worker,
+a daily prompt task, and a startup protection task. It enables the app's
+automatic-update block. It does not download or install Windows updates.
+
+Uninstall removes the background tasks and restores the original captured
+Windows Update settings. This may re-enable automatic updates. Logs and the
+original settings snapshot are retained for recovery.
+
+The background tasks belong to the Windows administrator account running Setup.
+Use the same account to run, repair, or upgrade the application.

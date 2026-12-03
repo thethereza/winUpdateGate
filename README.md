@@ -9,8 +9,18 @@
     <img src="https://img.shields.io/badge/platform-Windows%20x64-0078D4" alt="Windows x64">
     <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
   </p>
-  <p><a href="#getting-started">Get started</a> · <a href="#screenshots">Screenshots</a> · <a href="docs/development.md">Developer guide</a> · <a href="https://github.com/thethereza/winUpdateGate/issues">Report an issue</a></p>
+  <p><a href="#download">Download</a> &middot; <a href="#getting-started">Get started</a> · <a href="#screenshots">Screenshots</a> · <a href="docs/development.md">Developer guide</a> · <a href="https://github.com/thethereza/winUpdateGate/issues">Report an issue</a></p>
 </div>
+
+## Download
+
+### [Download Win Update Gate for Windows x64](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe)
+
+Windows 10 (build 19041 or later) or Windows 11, 64-bit. The installer includes the .NET runtime, background tasks, shortcuts, and an uninstaller. No Visual Studio, separate .NET installation, or GitHub sign-in is required.
+
+[Release notes and all versions](https://github.com/thethereza/winUpdateGate/releases) · [SHA-256 checksum](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe.sha256) · [Installation instructions](#install-background-access)
+
+The installer is unsigned, so Windows may display a publisher or SmartScreen warning. This application was coded by AI and has not been reviewed by a human; use it entirely at your own risk. Full isolated installation, migration, and reboot-recovery testing remains pending.
 
 ## Keep your updates. Keep your place.
 
@@ -72,7 +82,7 @@ The first desktop launch displays an AI-authorship and risk notice. Confirming t
 
 ### Install background access
 
-**[Download the latest Windows x64 installer](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe)** from [GitHub Releases](https://github.com/thethereza/winUpdateGate/releases/latest). No GitHub sign-in is required. Each release includes a SHA-256 checksum. The installer is unsigned and Windows may show a publisher or SmartScreen warning.
+Get the installer from the [Download section](#download), then follow these steps.
 
 To build it yourself, follow the [developer guide](docs/development.md#build-the-installer). Development builds are also available as the **WinUpdateGate-windows-x64** artifact from a successful [Windows build](https://github.com/thethereza/winUpdateGate/actions/workflows/build.yml).
 

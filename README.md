@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/WinUpdateGate.App/Assets/gate-logo.png" width="100" alt="Win Update Gate logo">
+  <img src="docs/images/reboot-defense.png" width="100%" alt="Win Update Gate: a guardian shielding an active workspace from an unwanted restart">
   <h1>Win Update Gate</h1>
   <p><strong>Windows updates. Your selection. Your restart.</strong></p>
   <p>Stay on top of Windows updates without handing over control of when your PC restarts.</p>

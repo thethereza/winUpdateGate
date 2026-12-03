@@ -26,7 +26,13 @@ public partial class MainWindow : Window
     void OnLoaded(object sender, RoutedEventArgs e)
     {
         ApplyTheme(Preferences.Load().Theme);
-        ScheduleTime.Text = App.Preview ? "12:00" : BackgroundService.ReadSchedule();
+        ScheduleHour.ItemsSource = Enumerable.Range(1, 12);
+        ScheduleMinute.ItemsSource = Enumerable.Range(0, 12).Select(i => (i * 5).ToString("00")).ToArray();
+        SchedulePeriod.ItemsSource = new[] { "AM", "PM" };
+        var promptTime = DailyPromptTime.From24Hour(App.Preview ? "12:00" : BackgroundService.ReadSchedule());
+        ScheduleHour.SelectedItem = promptTime.Hour;
+        ScheduleMinute.SelectedItem = promptTime.Minute.ToString("00");
+        SchedulePeriod.SelectedItem = promptTime.Period;
         var version = typeof(App).Assembly.GetName().Version;
         VersionLabel.Text = $"Version {version?.Major}.{version?.Minor}.{version?.Build}" + (App.Preview ? " · Preview" : "");
         UpdateProtection();
@@ -96,6 +102,8 @@ public partial class MainWindow : Window
 
         UpdatesGrid.ItemsSource = viewModel.Items;
         Footer.Text = viewModel.Items.Count == 0 ? (rows.Count == 0 ? "No updates to display." : "No updates match your filters.") : $"{rows.Count(x => x.Selected)} selected · {viewModel.Items.Count} shown";
+        if (page == 3)
+            Footer.Text = "Updates are installed only when you select them.";
         UpdateSelectAll();
     }
 
@@ -109,6 +117,7 @@ public partial class MainWindow : Window
         BusyIndicator.IsIndeterminate = true;
         BusyIndicator.Visibility = Visibility.Visible;
         Navigation.IsEnabled = false;
+        SettingsPanel.IsEnabled = false;
         HistorySource.IsEnabled = false;
         Footer.Text = "Operation in progress…";
         UpdateSelectAll();
@@ -129,6 +138,7 @@ public partial class MainWindow : Window
             BusyIndicator.IsIndeterminate = false;
             BusyIndicator.Visibility = Visibility.Collapsed;
             Navigation.IsEnabled = true;
+            SettingsPanel.IsEnabled = true;
             HistorySource.IsEnabled = true;
             ScanButton.IsEnabled = true;
             InstallButton.IsEnabled = page < 2;
@@ -175,6 +185,11 @@ public partial class MainWindow : Window
             "Settings"
         }[page];
         SettingsPanel.Visibility = page == 3 ? Visibility.Visible : Visibility.Collapsed;
+        PageSubtitle.Visibility = page == 3 ? Visibility.Collapsed : Visibility.Visible;
+        UpdateActions.Visibility = page == 3 ? Visibility.Collapsed : Visibility.Visible;
+        StatusCard.Padding = new Thickness(page == 3 ? 12 : 20);
+        StatusCard.Margin = new Thickness(0, page == 3 ? 12 : 0, 0, page == 3 ? 12 : 16);
+        RestartNotice.Visibility = page == 3 ? Visibility.Collapsed : Visibility.Visible;
         UpdatesGrid.Visibility = page == 3 ? Visibility.Collapsed : Visibility.Visible;
         FilterPanel.Visibility = page == 3 ? Visibility.Collapsed : Visibility.Visible;
         CategoryFilter.Visibility = page < 2 ? Visibility.Visible : Visibility.Collapsed;
@@ -278,33 +293,6 @@ public partial class MainWindow : Window
             await Run(new("unblock"));
     }
 
-    void SetupClick(object sender, RoutedEventArgs e)
-    {
-        var installer = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "installer", "WinUpdateGate-Setup.exe"));
-        if (!File.Exists(installer))
-        {
-            var picker = new Microsoft.Win32.OpenFileDialog
-            {
-                Title = "Open Win Update Gate Setup",
-                Filter = "Win Update Gate installer|WinUpdateGate-Setup.exe",
-                FileName = "WinUpdateGate-Setup.exe"
-            };
-            if (picker.ShowDialog(this) != true)
-                return;
-            installer = picker.FileName;
-        }
-
-        try
-        {
-            Process.Start(new ProcessStartInfo(installer) { UseShellExecute = true, Verb = "runas" });
-            Status.Text = "Setup opened. No installation occurs until you confirm it in the wizard.";
-        }
-        catch (Exception ex)when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
-        {
-            Status.Text = "Could not open Setup: " + ex.Message;
-        }
-    }
-
     void RestartClick(object sender, RoutedEventArgs e)
     {
         try
@@ -360,7 +348,11 @@ public partial class MainWindow : Window
             Process.Start(new ProcessStartInfo("https://www.catalog.update.microsoft.com/Search.aspx?q=" + Uri.EscapeDataString(r.Title)) { UseShellExecute = true });
     }
 
-    async void ScheduleClick(object sender, RoutedEventArgs e) => await Run(new("schedule", Time: ScheduleTime.Text));
+    async void ScheduleClick(object sender, RoutedEventArgs e)
+    {
+        var time = new DailyPromptTime((int)ScheduleHour.SelectedItem, int.Parse((string)ScheduleMinute.SelectedItem), (string)SchedulePeriod.SelectedItem);
+        await Run(new("schedule", Time: time.To24Hour()));
+    }
     void LightClick(object sender, RoutedEventArgs e)
     {
         ApplyTheme("Light");

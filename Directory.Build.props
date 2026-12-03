@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.1.3</Version>
+    <Version>1.1.4</Version>
     <Authors>thethereza</Authors>
     <RepositoryUrl>https://github.com/thethereza/winUpdateGate</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

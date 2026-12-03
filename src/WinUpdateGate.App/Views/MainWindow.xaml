@@ -132,13 +132,13 @@
             Text="Updates"
             FontSize="30"
             FontWeight="SemiBold" />
-          <TextBlock
+          <TextBlock x:Name="PageSubtitle"
             Text="Review what’s available. Install only what you choose."
             Foreground="{DynamicResource Muted}"
             Margin="0,6,0,24" />
         </StackPanel>
       </DockPanel>
-      <Border
+      <Border x:Name="StatusCard"
         Grid.Row="1"
         Background="{DynamicResource Card}"
         CornerRadius="10"
@@ -254,58 +254,60 @@
           x:Name="SettingsPanel"
           Visibility="Collapsed"
           Background="{DynamicResource Card}">
-          <TextBlock
-            Text="Application settings"
-            FontSize="22"
-            Margin="20" />
-          <TextBlock
-            Text="Set up protected background access to install updates without repeated administrator prompts. Development builds leave the current PowerShell deployment intact."
-            Margin="20,0,20,16" />
-          <WrapPanel
-            Margin="16">
-            <Button
-              Content="Open installer…"
-              Click="SetupClick" />
-            <Button
-              Content="Restore update block"
-              Click="BlockClick" />
-            <Button
-              Content="Temporarily unblock"
-              Click="UnblockClick" />
-          </WrapPanel>
-          <WrapPanel
-            Margin="16">
-            <TextBlock
-              Text="Daily prompt (24-hour time)"
-              VerticalAlignment="Center"
-              Margin="4" />
-            <TextBox
-              x:Name="ScheduleTime"
-              Text="12:00"
-              Width="70"
-              Padding="8" />
-            <Button
-              Content="Save schedule"
-              Click="ScheduleClick" />
-          </WrapPanel>
-          <WrapPanel
-            Margin="16">
-            <Button
-              Content="System theme"
-              Click="SystemClick" />
-            <Button
-              Content="Light theme"
-              Click="LightClick" />
-            <Button
-              Content="Dark theme"
-              Click="DarkClick" />
-            <Button
-              Content="Export diagnostics"
-              Click="ExportClick" />
-          </WrapPanel>
-          <TextBlock
-            Text="The default daily prompt is noon; save a different time above. Updates are never automatically installed. Open Windows Update opens Settings without restarting your PC."
-            Margin="20" />
+          <StackPanel.Resources>
+            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+              <Setter Property="Padding" Value="10,7" />
+              <Setter Property="Margin" Value="0" />
+              <Setter Property="MinHeight" Value="34" />
+              <Setter Property="FontSize" Value="13" />
+            </Style>
+          </StackPanel.Resources>
+          <StackPanel Margin="16,8">
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="185"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button Content="Restore update block" Click="BlockClick" />
+              <TextBlock Grid.Column="1" Text="Reapply protection against automatic Windows updates." Margin="16,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Muted}" />
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="185"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button Content="Temporarily unblock" Click="UnblockClick" />
+              <TextBlock Grid.Column="1" Text="Allow Windows update activity until you restore the block or restart. No timer." Margin="16,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Muted}" />
+            </Grid>
+            <Border Height="1" Background="{DynamicResource Muted}" Opacity="0.2" Margin="0,8" />
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="185"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="When to run" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Daily update reminder" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                <ComboBox x:Name="ScheduleHour" Width="84" Padding="8,6" AutomationProperties.Name="Hour" />
+                <TextBlock Text=":" VerticalAlignment="Center" Margin="5,0" />
+                <ComboBox x:Name="ScheduleMinute" Width="84" Padding="8,6" AutomationProperties.Name="Minute" />
+                <ComboBox x:Name="SchedulePeriod" Width="88" Padding="8,6" Margin="8,0,12,0" AutomationProperties.Name="AM or PM" />
+                <Button Content="Save schedule" Click="ScheduleClick" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="Shows available updates for you to review; never installs them automatically." FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,9,0,0" />
+            <Border Height="1" Background="{DynamicResource Muted}" Opacity="0.2" Margin="0,8" />
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="185"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Appearance" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+              <Border Grid.Column="1" BorderBrush="{DynamicResource Muted}" BorderThickness="1" CornerRadius="6" Padding="3" HorizontalAlignment="Left" Margin="16,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                  <Button Content="System" Click="SystemClick" Margin="0,0,3,0" MinWidth="76" ToolTip="Follow the Windows theme" />
+                  <Button Content="Light" Click="LightClick" Margin="0,0,3,0" MinWidth="76" />
+                  <Button Content="Dark" Click="DarkClick" MinWidth="76" />
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource Muted}" Opacity="0.2" Margin="0,8" />
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="185"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button Content="Export diagnostics" Click="ExportClick" />
+              <TextBlock Grid.Column="1" Text="Save protection status and the current update list to a text file." Margin="16,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Muted}" />
+            </Grid>
+          </StackPanel>
         </StackPanel>
       </Grid>
       <DockPanel
@@ -319,7 +321,7 @@
             Foreground="{DynamicResource Muted}"
             Margin="4" />
         </StackPanel>
-        <WrapPanel
+        <WrapPanel x:Name="UpdateActions"
           HorizontalAlignment="Right">
           <Button
             Content="Details"

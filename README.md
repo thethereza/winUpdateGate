@@ -16,6 +16,8 @@
 
 ### [Download Win Update Gate for Windows x64](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe)
 
+**Current release: [v1.1.4](https://github.com/thethereza/winUpdateGate/releases/tag/v1.1.4)** — reorganized Settings, explained protection controls, and an hour/minute/AM–PM schedule picker.
+
 Windows 10 (build 19041 or later) or Windows 11, 64-bit. The installer includes the .NET runtime, background tasks, shortcuts, and an uninstaller. No Visual Studio, separate .NET installation, or GitHub sign-in is required.
 
 [Release notes and all versions](https://github.com/thethereza/winUpdateGate/releases) · [SHA-256 checksum](https://github.com/thethereza/winUpdateGate/releases/latest/download/WinUpdateGate-Setup.exe.sha256) · [Installation instructions](#install-background-access)

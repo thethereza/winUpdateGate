@@ -2,11 +2,11 @@ Download **WinUpdateGate-Setup.exe** below for Windows x64. The installer includ
 
 Win Update Gate lets you monitor and install selected Windows updates and choose when to restart. See the [README](https://github.com/thethereza/winUpdateGate#readme) for setup, legacy migration, and usage.
 
-This version fixes first-time background configuration failing with “The system cannot find the file specified” when legacy scheduled tasks are absent. Setup no longer opens the app after failed configuration. The uninstaller now reminds you to restore hidden updates first if you want Windows to offer them again; uninstall does not unhide updates.
+Settings now place each protection control on its own row with an explanation, group the theme buttons, and give diagnostics export a separate row. The redundant Open installer button is removed. Everything fits within the existing minimum window size without scrollbars.
 
-It also fixes a worker-start timing issue that could make an immediate second request time out while the previous worker was exiting.
+The daily reminder uses a **When to run** picker with hours, five-minute intervals, and AM/PM. Noon and midnight conversion are covered by tests. Existing schedules are not changed until you choose Save schedule; an existing minute outside the five-minute choices is displayed at the previous five-minute interval.
 
-Hidden updates now use a local-only Windows Update search, with no separate app-managed cache and no pause-policy changes for that lookup. An animated progress indicator and operation status show while requests are running; navigation is temporarily disabled to prevent overlapping page requests.
+Hidden updates continue to use local Windows data without an app-managed cache. Operation progress feedback and the installer fixes from previous releases are included.
 
 **This application was coded by AI and has not been reviewed by a human. Use it entirely at your own risk.** Automated builds and tests pass before publication; isolated installation, migration, uninstall, and reboot-recovery validation remain pending. The installer is unsigned, so Windows may display a publisher or SmartScreen warning.
 

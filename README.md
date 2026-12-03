@@ -2,7 +2,7 @@
   <img src="src/WinUpdateGate.App/Assets/gate-logo.png" width="100" alt="Win Update Gate logo">
   <h1>Win Update Gate</h1>
   <p><strong>Windows updates. Your selection. Your restart.</strong></p>
-  <p>A Fluent-style desktop app for reviewing Windows updates and installing only the ones you choose.</p>
+  <p>Stay on top of Windows updates without handing over control of when your PC restarts.</p>
   <p>
     <a href="https://github.com/thethereza/winUpdateGate/actions/workflows/build.yml"><img src="https://github.com/thethereza/winUpdateGate/actions/workflows/build.yml/badge.svg" alt="Windows build"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
@@ -11,6 +11,14 @@
   </p>
   <p><a href="#getting-started">Get started</a> · <a href="#screenshots">Screenshots</a> · <a href="docs/development.md">Developer guide</a> · <a href="https://github.com/thethereza/winUpdateGate/issues">Report an issue</a></p>
 </div>
+
+## Keep your updates. Keep your place.
+
+An automatic Windows Update restart can cost you more than a few minutes. It can close unsaved work, interrupt a long-running task, or wipe out the application state you were relying on—even when your files are saved. Reopening everything does not always put you back where you left off.
+
+Win Update Gate is built for people who want to stay up to date without that disruption. It puts automatic updates behind a gate while still letting you monitor available updates, review what they do, and install the ones you choose. When a restart is needed, you can save your work, finish what you are doing, and restart on your own schedule.
+
+**Keep security updates part of your routine, and make the restart a deliberate decision.**
 
 ![Win Update Gate showing available updates in light mode](docs/images/updates-light.png)
 

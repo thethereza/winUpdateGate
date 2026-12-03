@@ -27,10 +27,22 @@ public static partial class BackgroundService
 
         try
         {
-            if (Run("schtasks.exe", "/Run", "/TN", WorkerTask) != 0)
-                return new(false, "Could not start the background worker. Check the installed task configuration.");
             using var pipe = new NamedPipeClientStream(".", Pipe, PipeDirection.InOut, PipeOptions.Asynchronous);
-            await pipe.ConnectAsync(15000);
+            var connecting = Stopwatch.StartNew();
+            while (!pipe.IsConnected)
+            {
+                // Task Scheduler can still consider the previous worker running
+                // after its reply. Retry activation once that process has exited.
+                if (Run("schtasks.exe", "/Run", "/TN", WorkerTask) != 0)
+                    return new(false, "Could not start the background worker. Check the installed task configuration.");
+                try
+                {
+                    await pipe.ConnectAsync(1000);
+                }
+                catch (TimeoutException) when (connecting.Elapsed < TimeSpan.FromSeconds(15))
+                {
+                }
+            }
             using var reader = new StreamReader(pipe);
             using var writer = new StreamWriter(pipe)
             {
